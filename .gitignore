@@ -1,10 +1,10 @@
 # Build output
-release/
-RNDM.Desktop/bin/
-RNDM.Desktop/obj/
-RNDM.Desktop/web.zip
+desktop/release/
+desktop/RNDM.Desktop/bin/
+desktop/RNDM.Desktop/obj/
+desktop/RNDM.Desktop/web.zip
 *.user
 .vs/
 
-# Cached WebView2 Fixed Version runtime (scripts/build.ps1 downloads + extracts it)
-vendor/
+# Cached WebView2 Fixed Version runtime (desktop/scripts/build.ps1 downloads + extracts it)
+desktop/vendor/

@@ -6,10 +6,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const repoRoot = path.resolve(here, "..");
+const desktopDir = path.resolve(here, "..");
+const repoRoot = path.resolve(desktopDir, "..");
 const webDir = path.join(repoRoot, "web");
 const svgPath = path.join(webDir, "apps", "web", "src", "assets", "rndm95-mark.svg");
-const outPath = path.join(repoRoot, "RNDM.Desktop", "Assets", "rndm.ico");
+const outPath = path.join(desktopDir, "RNDM.Desktop", "Assets", "rndm.ico");
 const sizes = [16, 20, 24, 32, 40, 48, 64, 128, 256];
 
 const require = createRequire(path.join(webDir, "package.json"));

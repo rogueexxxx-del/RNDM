@@ -1,7 +1,7 @@
 # RNDM
 A ROGUEX creative operating environment. React + TypeScript + Vite, custom RNDM95 controls, no modern UI component library.
 
-> **Native Windows app:** this web app is wrapped as `RNDM.exe` by the desktop shell in the repo root (`../README.md`). `scripts/build.ps1` in the root builds this app, bundles it into the installer along with a private WebView2 runtime, and produces `release/RNDM-Setup-*.exe`. The instructions below cover running and testing the web app itself.
+> **Native Windows app:** this web app is wrapped as `RNDM.exe` by the desktop shell in `../desktop/` (`../README.md`). `desktop/scripts/build.ps1` builds this app, bundles it into the installer along with a private WebView2 runtime, and produces `desktop/release/RNDM-Setup-*.exe`. The instructions below cover running and testing the web app itself.
 
 ## Run the desktop
 ```sh

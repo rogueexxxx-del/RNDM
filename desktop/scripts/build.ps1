@@ -1,7 +1,7 @@
 # RNDM desktop build — web bundle, single-file exe, bundled WebView2 runtime,
 # Inno Setup installer.
 #
-#   powershell -ExecutionPolicy Bypass -File scripts\build.ps1
+#   powershell -ExecutionPolicy Bypass -File desktop\scripts\build.ps1
 #
 # Options:
 #   -SkipWeb         reuse the existing web bundle (RNDM.Desktop\web.zip)
@@ -14,7 +14,10 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+# $root is this desktop\ folder (scripts\ lives inside it); the repository root
+# is one level up, where web\ (the interface) and website\ live.
 $root = Split-Path $PSScriptRoot -Parent
+$repoRoot = Split-Path $root -Parent
 $project = Join-Path $root "RNDM.Desktop"
 $zip = Join-Path $project "web.zip"
 $publishDir = Join-Path $root "release\publish"
@@ -69,11 +72,11 @@ function Find-Iscc {
 }
 
 if (-not $WebRepo) {
-    $inRepo = Join-Path $root "web"
-    $sibling = Join-Path (Split-Path $root -Parent) "RNDM_Hermes_Pack"
+    $inRepo = Join-Path $repoRoot "web"
+    $sibling = Join-Path (Split-Path $repoRoot -Parent) "RNDM_Hermes_Pack"
     if (Test-Path (Join-Path $inRepo "package.json")) { $WebRepo = $inRepo }
     elseif (Test-Path (Join-Path $sibling "package.json")) { $WebRepo = $sibling }
-    else { throw "Web app not found: expected web\ in this repo or ..\RNDM_Hermes_Pack next to it." }
+    else { throw "Web app not found: expected web\ in the repo root or ..\RNDM_Hermes_Pack next to it." }
 }
 
 # 1. Build the web app and bundle it as web.zip -------------------------------
