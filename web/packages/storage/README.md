@@ -1,0 +1,25 @@
+# Scratchpad storage foundation
+
+Native IndexedDB, database version 1 (first schema); Dexie remains an architecture candidate, not an installed dependency. Default database: `rndm-scratchpad`. Object stores `projects` and `assets`, both keyPath `id`. Each Scratchpad project owns exactly one `kind: "note"` asset. The project carries schemaVersion/title/ISO timestamps/assetIds/empty boardIds/settings; asset carries revision/text payload/dependencies/provenance/thumbnailRef. Writes and revision checks share one readwrite transaction; promises resolve only after commit. No historical migration is claimed.
+
+`NoteRepository(databaseName?)`: `list()`, `load(id)`, `save({id?,title,text,expectedRevision?})`, `close()`. Returned note `id` is the project UUID; asset UUID is internal. Create with no id; update requires both id and expectedRevision, including when a caller could otherwise unknowingly overwrite. Missing or stale updates reject. Titles are nonblank, max 120 UTF-16 code units; text max 20000, including empty. Reads reject malformed records rather than silently discarding them. List sorts newest first with UUID tie-break. Close is terminal; create a new repository to reopen. Errors expose `StorageError.code`: validation, corrupt, conflict, unavailable, quota, abort, blocked, closed.
+
+`exportNoteBackup(note)` and `parseNoteBackup(raw)` use strict `{format:"rndm-note",version:1,note:SavedNote}` JSON. Save files with `.rndm-note.json`; these are NOT portable `.rndm` ZIP archives. Input is capped at 128 KiB UTF-8 before parsing; unknown fields, malformed records and future versions reject. To restore as a new document always call `save({title: parsed.title, text: parsed.text})`, never pass the backed-up id/revision. This generates new project/asset UUIDs and avoids overwriting the original. No autosave or deletion API.
+
+Unit coverage uses real pure validation and the unavailable-IDB path in jsdom; no handwritten IDB mock. Browser transaction/persistence/concurrency/rollback/corrupt-record coverage belongs to the integration gate. No PWA/cold offline cache, eviction guarantee, historical migration, ZIP interchange or full gate completion is claimed for **NoteRepository**.
+
+## General project snapshots
+
+`ProjectRepository` is separate: native database **`rndm-projects`**, version **2**, stores `projects`, `assets`, `experiments`; never changes the Scratchpad database.
+
+- `list(): Promise<Project[]>`, `load(id): Promise<ProjectBundle | undefined>`, `close()`.
+- `save({title,kind,payload,experiment?}): Promise<ProjectBundle>` always creates a **new UUID project and asset**, plus a new immutable experiment if supplied. `kind` is `note | brief | word`; payload/settings are JSON-safe. No update, autosave, pruning or deletion is performed. Returned values are detached; changing them cannot mutate stored history.
+- Experiment input: `{module:'brief'|'word',engineVersion,datasetVersion,seed:string|number,inputs,locks,output,parentId:string|null}`. A new single-experiment save must use `parentId:null`: cross-project/unknown parents reject. Branching graphs can be represented in a full validated bundle and imported as a new snapshot copy.
+- `importBundle(bundle)` validates all staged data, remaps project/asset/experiment IDs and **all structural references**, then atomically adds a new copy. Existing IDs are never overwritten. Payload/provenance JSON is opaque, not rewritten as identifiers.
+- Project schemaVersion is 2. v1 is the same project/asset fields with schemaVersion 1 and no experiments store. Native `versionchange` validates existing records, updates schemaVersion and creates experiments in the same transaction. Corrupt records/orphans abort the entire upgrade and retain the original v1 database unchanged; no destructive repair.
+- Read validation rejects missing references, dependency/parent cycles, invalid kinds/UUIDs/timestamps, non-finite/non-JSON values and unsupported boards/thumbnails. Limits: 8 MiB UTF-8 per bundle, 256 assets, 1000 experiments, 1000 saved projects, JSON depth 64. Reaching a bound fails explicitly; no history is silently deleted.
+- `ProjectStorageError.code`: `corrupt`, `quota`, `abort`, `unavailable`, `limit`. Blocked upgrades ask callers to close other tabs. Saves resolve only after native transaction completion. Quota/abort leaves all three stores unchanged.
+
+Portable `.rndm` belongs to `@rndm/export`; parse the complete archive before `importBundle`. No blobs/fonts/preview/boards are supported in this slice. No persistence/eviction guarantee is implied.
+
+Evidence: `tests/e2e/projects.spec.ts` uses real Chromium IndexedDB and direct Vite source imports (no production app hooks); tests migration preservation and upgrade rollback, quota after queued project write, reopen/import remapping, CRC/SHA corruption, unsafe paths/duplicates/missing refs and compressed-method rejection. Run with `npx playwright test tests/e2e/projects.spec.ts --output=test-results-projects --reporter=list`. `src/projects.test.tsx` covers pure staging validation and limits.

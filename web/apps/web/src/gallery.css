@@ -1,0 +1,241 @@
+body {
+  margin: 0;
+  background: #008080;
+}
+.desktop {
+  min-height: 100vh;
+  padding: 48px 24px 36px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+.gallery-window {
+  width: 820px;
+  zoom: var(--ui-scale, 1);
+  max-width: calc((100vw - 48px) / var(--ui-scale, 1));
+  min-width: 0;
+}
+.r95-titlebar h1 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.control-column,
+.preview-column {
+  min-width: 0;
+}
+.token {
+  min-width: 0;
+  flex-wrap: wrap;
+}
+.token code {
+  overflow-wrap: anywhere;
+}
+.app-mark,
+.app-mark {
+  width: 16px;
+  height: 16px;
+}
+#workspace {
+  padding: 12px 9px 0;
+}
+.gallery-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.control-column,
+.preview-column {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+.field-label {
+  display: block;
+  margin: 0 0 5px;
+}
+:where(
+  fieldset input:not([type="radio"], [type="checkbox"], [type="range"]),
+  fieldset textarea
+) {
+  width: 100%;
+}
+.inline-field {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 10px 0;
+}
+.inline-field input {
+  max-width: 65px;
+}
+.inline-field span {
+  font-size: 11px;
+  color: #444;
+}
+.button-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.button-row + .button-row {
+  margin-top: 11px;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 23px;
+}
+.orientation {
+  display: flex;
+  gap: 14px;
+  margin: 3px 0 9px;
+}
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+}
+.document-field {
+  padding-bottom: 8px;
+}
+.document-preview {
+  height: 238px;
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #000;
+  box-shadow: 1px 1px #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.document-preview.with-grid {
+  background-image:
+    linear-gradient(#e0e0e0 1px, transparent 1px),
+    linear-gradient(90deg, #e0e0e0 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.shape-composition {
+  width: 190px;
+  height: 150px;
+  position: relative;
+}
+.shape-composition span {
+  position: absolute;
+  display: block;
+  width: 52px;
+  height: 52px;
+  background: #000080;
+  left: calc(10px + mod(var(--i), 3) * 52px);
+  top: calc(8px + round(down, var(--i) / 3) * 37px);
+  border: 1px solid #000;
+}
+.shape-composition span:nth-child(3n + 2) {
+  background: #008080;
+}
+.shape-composition span:nth-child(3n) {
+  background: #c0c0c0;
+}
+.shape-composition.stripes span {
+  width: 18px;
+  height: 120px;
+  left: calc(var(--i) * 18px);
+  top: 10px;
+}
+.shape-composition.steps span {
+  left: calc(var(--i) * 16px);
+  top: calc(var(--i) * 10px);
+  width: 38px;
+  height: 38px;
+}
+.portrait .shape-composition {
+  transform: rotate(90deg);
+}
+.preview-column fieldset:last-child input + label {
+  margin-top: 10px;
+}
+.gallery-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 11px;
+  padding: 14px 12px;
+}
+.display-panel,
+.display-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.display-panel p {
+  margin: 0 0 12px;
+}
+.display-panel p:last-child {
+  margin-bottom: 0;
+}
+.token-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px 20px;
+}
+.token {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.token-swatch {
+  width: 22px;
+  height: 22px;
+  border: 1px solid #000;
+  box-shadow: 1px 1px #fff;
+}
+.token code {
+  font:
+    11px "Courier New",
+    monospace;
+  margin-left: auto;
+}
+.type-specimen {
+  font-size: 12px;
+}
+.skip-link {
+  position: fixed;
+  left: 10px;
+  top: -50px;
+  background: #ffffe1;
+  color: #000;
+  padding: 6px;
+  border: 1px solid #000;
+  z-index: 10;
+}
+.skip-link:focus {
+  top: 8px;
+}
+@media (max-width: 680px) {
+  .desktop {
+    padding: 10px 5px 24px;
+  }
+  .gallery-columns {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+  .gallery-window {
+    width: 100%;
+    max-width: calc((100vw - 10px) / var(--ui-scale, 1));
+  }
+  .r95-tabs [role="tabpanel"] {
+    padding: 14px 12px;
+  }
+  .token-list {
+    grid-template-columns: 1fr;
+  }
+  .gallery-actions {
+    flex-wrap: wrap;
+  }
+  .display-panel {
+    min-height: 0;
+  }
+}

@@ -1,0 +1,12 @@
+# RNDM95 — strict UI specification
+Reference original Windows 95 Paint, Explorer, Word 95 and property dialogs. Reproduce their visual conventions, not proprietary Microsoft assets. All chrome must look period-authentic. No modern UI libraries, rounded corners, pills, glass, soft shadows, contemporary icons, toast notifications, oversized dashboard headings or decorative transitions. Custom CSS; 98.css may serve as reference only.
+## Tokens
+Face #C0C0C0; highlight #FFFFFF; light edge #DFDFDF; shadow #808080; dark edge #000000; active title #000080; inactive #808080; desktop #008080; tooltip #FFFFE1; text #000000; document #FFFFFF. Integer pixel geometry; raised bevel light top/left dark bottom/right; recessed reverse. 11–12 CSS px system font, licensed MS Sans Serif-like bitmap face (validate; fallback Arial). Original 16px toolbar and 32px desktop pixel icons, nearest-neighbor scaling. Support 125/150/200% scale.
+## Components
+Title bar with system menu/minimize/maximize/restore/close; menu bar and mnemonics; nested menus; raised/default/pressed/disabled buttons; recessed text fields; combo boxes; list/tree views; tabs; group boxes; square checkboxes; radio buttons; trackbars; spinboxes; square scrollbars with arrows; splitters; toolbars; segmented status/progress bars; modal dialogs; pale-yellow tooltips; file chooser; taskbar; Start menu; context menus. Implement semantic controls and visible dotted focus. All states must work.
+## Shell
+Teal desktop, shortcuts, taskbar, Start menu; draggable/resizable windows, z-order, focus, minimize, maximize, cascade/tile and session restoration. Mobile maximizes windows while retaining styling. No fake boot delay. Optional original sounds off by default. Classic keyboard navigation, modal focus trap/restore, unsaved close warning. Avoid browser-reserved shortcuts.
+## Layout
+Menu + toolbar + recessed workspace + properties + status. BRIEF document/parameters; TYPE font list/canvas; COLOR swatches; GRID/FORM canvas/inspector; WORD results list; FRAME image workspace; CHAOS experiment/history; BOARD canvas; ARCHIVE Explorer tree/list. Artwork is not constrained by system palette.
+## Verification
+Create component gallery and visual baselines at desktop and small viewport, compare against period references; test hover/pressed/focus/disabled states, keyboard and scaling. Record deviations and obtain approval for intentional ones.

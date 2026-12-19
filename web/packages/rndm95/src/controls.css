@@ -1,0 +1,188 @@
+@layer rndm95 {
+  .r95-combo-field {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  .r95-combo-control {
+    position: relative;
+    width: 96px;
+    max-width: 100%;
+  }
+  .r95-combo-trigger {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    min-height: 25px;
+    width: 100%;
+    padding: 3px 3px 3px 5px;
+    border: 0;
+    background: #fff;
+    text-align: left;
+    box-shadow:
+      inset -1px -1px #fff,
+      inset 1px 1px #808080,
+      inset -2px -2px #dfdfdf,
+      inset 2px 2px #000;
+  }
+  .r95-combo-value {
+    flex: 1;
+    min-width: 0;
+    padding: 1px 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .r95-combo-trigger:focus-visible {
+    outline: none;
+  }
+  .r95-combo-trigger:focus-visible .r95-combo-value {
+    background: #000080;
+    color: #fff;
+    outline: 1px dotted #fff;
+    outline-offset: -2px;
+  }
+  .r95-combo-trigger:disabled {
+    background: #c0c0c0;
+    color: #666;
+  }
+  .r95-combo-arrow {
+    display: grid;
+    place-items: center;
+    align-self: stretch;
+    width: 17px;
+    flex-shrink: 0;
+    background: #c0c0c0;
+    box-shadow:
+      inset -1px -1px #000,
+      inset 1px 1px #fff,
+      inset -2px -2px #808080,
+      inset 2px 2px #dfdfdf;
+  }
+  .r95-combo-arrow::after {
+    content: "";
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 4px solid currentColor;
+  }
+  .r95-combo-trigger[aria-expanded="true"] .r95-combo-arrow {
+    box-shadow:
+      inset 1px 1px #000,
+      inset -1px -1px #fff;
+  }
+  .r95-combo-list {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    min-width: 100%;
+    max-width: calc((100vw - 12px) / var(--ui-scale, 1));
+    max-height: 160px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 1px;
+    border: 1px solid #000;
+    background: #fff;
+    box-shadow: 1px 1px #000;
+    z-index: 30;
+  }
+  .r95-combo-option {
+    display: block;
+    width: 100%;
+    min-height: 21px;
+    padding: 3px 6px;
+    border: 0;
+    background: #fff;
+    color: #000;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .r95-combo-option[data-active="true"] {
+    background: #000080;
+    color: #fff;
+  }
+  .r95-combo-option:disabled {
+    background: #fff;
+    color: #666;
+  }
+  .r95-spin-field {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin: 10px 0;
+  }
+  .r95-spin-control {
+    position: relative;
+    width: 72px;
+    max-width: 100%;
+  }
+  .r95-spin-control input {
+    width: 100%;
+    min-width: 0;
+    padding-right: 24px;
+    appearance: textfield;
+  }
+  .r95-spin-control input::-webkit-inner-spin-button,
+  .r95-spin-control input::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+  .r95-spin-buttons {
+    position: absolute;
+    right: 2px;
+    top: 2px;
+    bottom: 2px;
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    width: 17px;
+  }
+  .r95-spin-buttons button {
+    display: grid;
+    place-items: center;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: #c0c0c0;
+    color: #000;
+    box-shadow:
+      inset -1px -1px #000,
+      inset 1px 1px #fff,
+      inset -2px -2px #808080;
+  }
+  .r95-spin-buttons button:disabled {
+    color: #808080;
+  }
+  .r95-spin-buttons button:active:not(:disabled) {
+    box-shadow:
+      inset 1px 1px #000,
+      inset -1px -1px #fff;
+  }
+  .r95-step-up,
+  .r95-step-down {
+    width: 0;
+    height: 0;
+    border-left: 3px solid transparent;
+    border-right: 3px solid transparent;
+  }
+  .r95-step-up {
+    border-bottom: 3px solid currentColor;
+  }
+  .r95-step-down {
+    border-top: 3px solid currentColor;
+  }
+  @media (forced-colors: active) {
+    .r95-combo-trigger,
+    .r95-combo-list {
+      border: 1px solid CanvasText;
+    }
+    .r95-combo-trigger:focus-visible .r95-combo-value,
+    .r95-combo-option[data-active="true"] {
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
+}

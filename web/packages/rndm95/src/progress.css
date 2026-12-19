@@ -1,0 +1,36 @@
+@layer rndm95 {
+  .r95-progress {
+    box-sizing: border-box;
+    height: 20px;
+    min-width: 24px;
+    padding: 3px;
+    overflow: hidden;
+    background: var(--r95-face, #c0c0c0);
+    box-shadow:
+      inset 1px 1px var(--r95-shadow, #808080),
+      inset -1px -1px var(--r95-highlight, #fff),
+      inset 2px 2px var(--r95-dark, #000),
+      inset -2px -2px var(--r95-light, #dfdfdf);
+    font:
+      12px Arial,
+      Helvetica,
+      sans-serif;
+  }
+  .r95-progress-fill {
+    height: 100%;
+    overflow: hidden;
+    background: repeating-linear-gradient(
+      to right,
+      var(--r95-title, #000080) 0 8px,
+      transparent 8px 10px
+    );
+  }
+  @media (forced-colors: active) {
+    .r95-progress {
+      border: 1px solid CanvasText;
+    }
+    .r95-progress-fill {
+      background: Highlight;
+    }
+  }
+}

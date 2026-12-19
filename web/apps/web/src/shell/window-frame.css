@@ -1,0 +1,85 @@
+.r95-desktop-window {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 3px;
+  cursor: default;
+}
+.r95-desktop-window[hidden] {
+  display: none;
+}
+.r95-desktop-window > .r95-titlebar {
+  flex: none;
+  touch-action: none;
+}
+.r95-desktop-window-content {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+}
+.r95-window-resize {
+  position: absolute;
+  touch-action: none;
+  z-index: 1;
+}
+.r95-window-resize[data-edge="n"],
+.r95-window-resize[data-edge="s"] {
+  left: 5px;
+  right: 5px;
+  height: 3px;
+  cursor: ns-resize;
+}
+.r95-window-resize[data-edge="n"] {
+  top: 0;
+}
+.r95-window-resize[data-edge="s"] {
+  bottom: 0;
+}
+.r95-window-resize[data-edge="e"],
+.r95-window-resize[data-edge="w"] {
+  top: 5px;
+  bottom: 5px;
+  width: 3px;
+  cursor: ew-resize;
+}
+.r95-window-resize[data-edge="e"] {
+  right: 0;
+}
+.r95-window-resize[data-edge="w"] {
+  left: 0;
+}
+.r95-window-resize[data-edge="nw"],
+.r95-window-resize[data-edge="ne"],
+.r95-window-resize[data-edge="sw"],
+.r95-window-resize[data-edge="se"] {
+  width: 5px;
+  height: 5px;
+}
+.r95-window-resize[data-edge="nw"],
+.r95-window-resize[data-edge="ne"] {
+  top: 0;
+}
+.r95-window-resize[data-edge="sw"],
+.r95-window-resize[data-edge="se"] {
+  bottom: 0;
+}
+.r95-window-resize[data-edge="nw"],
+.r95-window-resize[data-edge="sw"] {
+  left: 0;
+}
+.r95-window-resize[data-edge="ne"],
+.r95-window-resize[data-edge="se"] {
+  right: 0;
+}
+.r95-window-resize[data-edge="nw"],
+.r95-window-resize[data-edge="se"] {
+  cursor: nwse-resize;
+}
+.r95-window-resize[data-edge="ne"],
+.r95-window-resize[data-edge="sw"] {
+  cursor: nesw-resize;
+}

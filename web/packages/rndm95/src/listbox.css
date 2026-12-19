@@ -1,0 +1,47 @@
+@layer rndm95 {
+  .r95-list-label {
+    display: block;
+    margin: 0 0 5px;
+  }
+  .r95-listbox {
+    min-width: 0;
+    padding: 2px;
+    background: var(--r95-document);
+    box-shadow:
+      inset -1px -1px #fff,
+      inset 1px 1px #808080,
+      inset -2px -2px #dfdfdf,
+      inset 2px 2px #000;
+  }
+  .r95-list-option {
+    display: block;
+    width: 100%;
+    min-height: 21px;
+    border: 0;
+    padding: 3px 4px;
+    background: transparent;
+    color: var(--r95-text);
+    text-align: left;
+  }
+  .r95-list-option[aria-selected="true"] {
+    background: var(--r95-title);
+    color: #fff;
+  }
+  .r95-list-option:disabled {
+    color: var(--r95-shadow);
+  }
+  .r95-listbox[aria-disabled="true"] {
+    background: var(--r95-face);
+  }
+  .r95-listbox:focus {
+    outline: none;
+  }
+  .r95-listbox:focus-visible {
+    outline: 1px dotted #000;
+    outline-offset: -3px;
+  }
+  .r95-listbox:focus .r95-list-option[aria-selected="true"] {
+    outline: 1px dotted #fff;
+    outline-offset: -2px;
+  }
+}

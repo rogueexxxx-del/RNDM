@@ -1,0 +1,10 @@
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {resolve} from 'node:path';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const cli=resolve(root,'node_modules/@playwright/test/cli.js');
+const install=process.argv.includes('--install');
+const args=install?['install','--no-remove','firefox','webkit']:['test','--config=playwright.matrix.config.ts',...process.argv.slice(2)];
+const result=spawnSync(process.execPath,[cli,...args],{cwd:root,stdio:'inherit',env:{...process.env,PLAYWRIGHT_BROWSERS_PATH:process.env.RNDM_BROWSER_CACHE??resolve(root,'..','.browser-cache')}});
+if(result.error)console.error(result.error.message);
+process.exit(result.status??1);

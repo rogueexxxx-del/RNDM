@@ -1,0 +1,14 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`preserves the original v1 palette stream 1`] = `
+{
+  "colors": [
+    "#6BC982",
+    "#7AD3B0",
+    "#235E5D",
+    "#3194C7",
+    "#1B3983",
+  ],
+  "ok": true,
+}
+`;

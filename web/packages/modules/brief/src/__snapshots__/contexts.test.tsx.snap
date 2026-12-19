@@ -1,0 +1,26 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`retains the original v2 seed replay 1`] = `
+{
+  "ok": true,
+  "output": {
+    "art direction": "Bold flat shapes with generous negative space",
+    "audience": "Families and community groups",
+    "background": "An established workshop needs a clearer public identity.",
+    "concept": "Create a branding project for a community initiative introducing a new shared service.",
+    "constraints": "Use a repeating module",
+    "deliverables": "Logo and stationery",
+    "difficulty": "Beginner",
+    "duration": "Two working days",
+    "industry": "Independent publishing",
+    "motif": "An offset stripe",
+    "name": "stone field",
+    "objective": "Make the offer understandable at first glance and give people a clear next action.",
+    "palette": "monochrome",
+    "personality": "Warm, practical and direct",
+    "positioning": "An approachable first step for people who usually feel excluded.",
+    "typography": "Custom display lettering with a readable text face",
+    "wildcard": "Include one deliberate interruption",
+  },
+}
+`;

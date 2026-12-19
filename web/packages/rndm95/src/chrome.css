@@ -1,0 +1,99 @@
+@layer rndm95 {
+  .r95-context-menu {
+    position: fixed;
+    z-index: 1000;
+    width: 0;
+    height: 0;
+  }
+  .r95-context-menu > .r95-menu-popup {
+    top: 0;
+  }
+  .r95-context-menu[data-placement="above"] > .r95-menu-popup {
+    top: auto;
+    bottom: 0;
+  }
+  .r95-title-text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 12px;
+    font-weight: bold;
+    margin: 0;
+  }
+  .r95-titlebar[data-active="false"] {
+    background: var(--r95-shadow);
+  }
+  .r95-title-controls {
+    display: flex;
+    flex-shrink: 0;
+    gap: 2px;
+    margin-left: auto;
+  }
+  .r95-window-button {
+    display: grid;
+    place-items: center;
+    width: 16px;
+    height: 14px;
+    padding: 0;
+    border: 0;
+    background: var(--r95-face);
+    color: #000;
+    box-shadow:
+      inset -1px -1px #000,
+      inset 1px 1px #fff,
+      inset -2px -2px #808080,
+      inset 2px 2px #dfdfdf;
+  }
+  .r95-window-button:active {
+    box-shadow:
+      inset 1px 1px #000,
+      inset -1px -1px #fff,
+      inset 2px 2px #808080;
+    padding: 1px 0 0 1px;
+  }
+  .r95-window-button:focus-visible {
+    outline: 1px dotted #000;
+    outline-offset: -4px;
+  }
+  .r95-window-button[data-action="close"] {
+    margin-left: 2px;
+  }
+  .r95-system-button {
+    width: 16px;
+    height: 16px;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .r95-system-button:focus-visible {
+    outline: 1px dotted #fff;
+    outline-offset: 1px;
+  }
+  .r95-system-icon {
+    width: 14px;
+    height: 14px;
+    display: grid;
+    place-items: center;
+    background: #000080;
+    color: #fff;
+    border: 1px solid #fff;
+    box-shadow: 1px 1px #000;
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 1;
+  }
+  @media (forced-colors: active) {
+    .r95-window-button {
+      border: 1px solid ButtonText;
+    }
+    .r95-titlebar {
+      border: 1px solid CanvasText;
+    }
+  }
+}

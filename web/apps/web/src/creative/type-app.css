@@ -1,0 +1,92 @@
+.type-app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  gap: 4px;
+  padding: 4px;
+  font:
+    12px Arial,
+    sans-serif;
+  background: #c0c0c0;
+  color: #000;
+}
+.type-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.type-workspace {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 6px;
+  min-height: 0;
+  flex: 1;
+}
+.type-inspector {
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.type-app label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.type-app input,
+.type-app select,
+.type-app textarea {
+  border: 2px inset #dfdfdf;
+  background: white;
+  color: black;
+  border-radius: 0;
+  font:
+    12px Arial,
+    sans-serif;
+  min-width: 0;
+}
+.type-app input[type="checkbox"] {
+  align-self: flex-start;
+}
+.type-canvas {
+  overflow: auto;
+  background: #808080;
+  border: 2px inset #dfdfdf;
+  min-width: 0;
+}
+.type-sheet {
+  margin: 12px;
+  background: white;
+  color: black;
+  width: 600px;
+  min-height: 450px;
+  overflow: hidden;
+  padding: 32px;
+  box-sizing: border-box;
+}
+.type-sheet p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  transform-origin: center;
+}
+.type-app details {
+  font-size: 11px;
+}
+.type-status {
+  border: 1px inset #dfdfdf;
+  padding: 3px;
+  white-space: normal;
+}
+.type-app :focus-visible {
+  outline: 1px dotted black;
+  outline-offset: 2px;
+}
+@media (max-width: 600px) {
+  .type-workspace {
+    grid-template-columns: 150px minmax(0, 1fr);
+  }
+  .type-sheet {
+    margin: 4px;
+  }
+}

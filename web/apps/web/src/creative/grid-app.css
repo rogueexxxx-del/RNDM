@@ -1,0 +1,125 @@
+.grid-app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding: 6px;
+  gap: 6px;
+  font-size: 12px;
+  background: var(--face, #c0c0c0);
+  color: #000;
+}
+.grid-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.grid-editor-scroll {
+  flex: 1;
+  min-height: 0;
+}
+.grid-view-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.grid-layout {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+.grid-controls {
+  min-width: 0;
+  container-type: inline-size;
+}
+.grid-controls fieldset {
+  margin: 0 0 8px;
+  padding: 8px;
+  border: 2px groove #fff;
+}
+.grid-controls fieldset > label {
+  display: block;
+  margin: 4px 0;
+}
+.grid-controls input:not([type="checkbox"]),
+.grid-controls select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  border: 2px inset #fff;
+  background: #fff;
+  color: #000;
+  border-radius: 0;
+  font: inherit;
+  padding: 2px;
+}
+.grid-controls input[type="checkbox"] {
+  accent-color: #000080;
+}
+.grid-field {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+}
+.grid-lock {
+  display: flex;
+  align-items: center;
+  font-size: 11px;
+}
+.grid-workspace {
+  min-width: 0;
+  padding: 8px;
+  border: 2px inset #fff;
+  background: #808080;
+}
+.grid-preview {
+  margin-top: 8px;
+  background: #fff;
+}
+.grid-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 600px;
+  object-fit: contain;
+}
+.grid-workspace p {
+  margin: 8px 0;
+  background: #c0c0c0;
+  padding: 4px;
+}
+.grid-app [role="alert"] {
+  background: #ffffe1;
+  border: 1px solid #000;
+}
+.grid-app > [role="status"] {
+  margin: 0;
+  padding: 4px;
+  border: 2px inset #fff;
+}
+.grid-app :focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: 2px;
+}
+@container (max-width: 210px) {
+  .grid-field {
+    grid-template-columns: minmax(0, 1fr) 48px;
+  }
+  .grid-field > label:not(.grid-lock) {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 650px) {
+  .grid-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .grid-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+    gap: 6px;
+  }
+}

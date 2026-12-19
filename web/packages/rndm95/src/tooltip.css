@@ -1,0 +1,28 @@
+@layer rndm95 {
+  .r95-tooltip-owner {
+    position: relative;
+    display: inline-flex;
+    vertical-align: middle;
+  }
+  .r95-tooltip {
+    box-sizing: border-box;
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 100%;
+    width: max-content;
+    max-width: calc(100vw - 8px);
+    padding: 3px 5px;
+    border: 1px solid var(--r95-dark, #000);
+    border-radius: 0;
+    background: var(--r95-tooltip, #ffffe1);
+    color: var(--r95-text, #000);
+    font:
+      12px Arial,
+      Helvetica,
+      sans-serif;
+    line-height: 16px;
+    overflow-wrap: anywhere;
+    overflow: auto;
+  }
+}

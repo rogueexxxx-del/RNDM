@@ -1,0 +1,106 @@
+@layer rndm95 {
+  .r95-menubar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    position: relative;
+    padding: 2px 0;
+    border-bottom: 1px solid #808080;
+    box-shadow: 0 1px #fff;
+    isolation: isolate;
+    z-index: 5;
+  }
+  .r95-menu-anchor,
+  .r95-menu-entry {
+    position: relative;
+  }
+  .r95-menu-trigger {
+    border: 0;
+    background: #c0c0c0;
+    padding: 4px 8px;
+    min-height: 22px;
+  }
+  .r95-menu-trigger[aria-expanded="true"] {
+    background: #000080;
+    color: #fff;
+  }
+  .r95-menu-popup {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: min(170px, calc((100vw - 12px) / var(--ui-scale, 1)));
+    max-width: calc((100vw - 12px) / var(--ui-scale, 1));
+    padding: 3px;
+    background: #c0c0c0;
+    color: #000;
+    box-shadow:
+      inset -1px -1px #000,
+      inset 1px 1px #fff,
+      inset -2px -2px #808080,
+      inset 2px 2px #dfdfdf,
+      2px 2px #000;
+    z-index: 20;
+  }
+  .r95-menu-popup[data-submenu="true"] {
+    top: -3px;
+    left: 100%;
+    min-width: min(96px, calc((100vw - 12px) / var(--ui-scale, 1)));
+  }
+  .r95-menu-command {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 23px;
+    width: 100%;
+    padding: 3px 7px 3px 3px;
+    border: 0;
+    background: transparent;
+    color: #000;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .r95-menu-command:focus {
+    background: #000080;
+    color: #fff;
+    outline: none;
+  }
+  .r95-menu-command:disabled {
+    color: #666;
+    text-shadow: 1px 1px #fff;
+  }
+  .r95-menu-check {
+    width: 15px;
+    flex-shrink: 0;
+    text-align: center;
+    font-weight: bold;
+  }
+  .r95-menu-shortcut {
+    margin-left: auto;
+    padding-left: 14px;
+  }
+  .r95-menu-arrow {
+    margin-left: auto;
+    width: 0;
+    height: 0;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    border-left: 4px solid currentColor;
+  }
+  .r95-menu-separator {
+    border: 0;
+    height: 2px;
+    background: #808080;
+    border-bottom: 1px solid #fff;
+    margin: 3px 2px 3px 22px;
+  }
+  @media (forced-colors: active) {
+    .r95-menu-popup {
+      border: 1px solid CanvasText;
+    }
+    .r95-menu-command:focus,
+    .r95-menu-trigger[aria-expanded="true"] {
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
+}

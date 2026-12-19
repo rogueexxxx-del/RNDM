@@ -1,0 +1,167 @@
+.shell-root {
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--r95-desktop);
+}
+.shell-workarea {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  outline: none;
+}
+.shell-root .r95-title-controls {
+  /* Keep the original 16x14 pixel faces; separate targets for pointer access. */
+  gap: 8px;
+}
+.shell-taskbar {
+  position: relative;
+  z-index: 500;
+  min-width: 0;
+}
+.shell-shortcuts {
+  position: absolute;
+  top: 12px;
+  left: 8px;
+  height: calc(100% - 24px);
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px;
+  /* Empty space between icons must not block the desktop context menu. */
+  pointer-events: none;
+}
+.shell-shortcut {
+  width: 80px;
+  min-height: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  padding: 5px;
+  background: transparent;
+  color: #fff;
+  pointer-events: auto;
+}
+.shell-shortcut img {
+  image-rendering: pixelated;
+}
+.shell-shortcut span {
+  padding: 2px 3px;
+}
+.shell-shortcut[data-selected="true"] span {
+  background: var(--r95-title);
+  outline: 1px dotted #fff;
+  outline-offset: -1px;
+}
+.shell-shortcut:focus-visible {
+  outline: 1px dotted #fff;
+  outline-offset: -2px;
+}
+.shell-screen-reader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.shell-root .r95-desktop-window-content {
+  overflow: hidden;
+}
+.gallery-embedded {
+  min-width: 0;
+  width: 100%;
+}
+.gallery-content {
+  min-width: 0;
+  width: calc(100% / var(--ui-scale, 1));
+  zoom: var(--ui-scale, 1);
+  container-type: inline-size;
+  background: var(--r95-face);
+}
+.scratchpad {
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.scratchpad-editor-host {
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+.scratchpad-save {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+.scratchpad-files {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.scratchpad-open-list {
+  height: min(320px, 40dvh);
+}
+.scratchpad-file {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.scratchpad-file .r95-button {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.scratchpad-file-info {
+  font-size: 11px;
+  padding: 0 4px 4px;
+}
+textarea.scratchpad-editor {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  resize: none;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 8px;
+  margin: 0;
+  background: #fff;
+  color: #000;
+  font:
+    12px / 16px "Courier New",
+    monospace;
+  white-space: pre;
+  outline: none;
+}
+textarea.scratchpad-editor:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -2px;
+}
+@container (max-width: 600px) {
+  .gallery-content .gallery-columns,
+  .gallery-content .token-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gallery-content .orientation {
+    flex-wrap: wrap;
+  }
+}
+@media (forced-colors: active) {
+  .shell-shortcut {
+    color: CanvasText;
+  }
+  .shell-shortcut:focus-visible {
+    outline-color: Highlight;
+  }
+}

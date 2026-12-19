@@ -1,0 +1,353 @@
+@import "./menu.css";
+@import "./controls.css";
+@import "./listbox.css";
+@import "./chrome.css";
+@import "./split-pane.css";
+
+@layer rndm95 {
+  :root {
+    --r95-face: #c0c0c0;
+    --r95-highlight: #fff;
+    --r95-light: #dfdfdf;
+    --r95-shadow: #808080;
+    --r95-dark: #000;
+    --r95-title: #000080;
+    --r95-desktop: #008080;
+    --r95-tooltip: #ffffe1;
+    --r95-text: #000;
+    --r95-document: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    color: var(--r95-text);
+    color-scheme: light;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+    border-radius: 0;
+  }
+  button {
+    cursor: default;
+  }
+  .r95-window {
+    background: var(--r95-face);
+    padding: 3px;
+    box-shadow:
+      inset -1px -1px #000,
+      inset 1px 1px #dfdfdf,
+      inset -2px -2px #808080,
+      inset 2px 2px #fff;
+  }
+  .r95-titlebar {
+    height: 22px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--r95-title);
+    color: #fff;
+    padding: 2px 4px;
+    user-select: none;
+  }
+  .r95-titlebar h1 {
+    font-size: 12px;
+    font-weight: bold;
+    margin: 0;
+    letter-spacing: 0;
+  }
+  .r95-button {
+    min-width: 75px;
+    min-height: 25px;
+    padding: 4px 12px;
+    border: 0;
+    background: var(--r95-face);
+    box-shadow:
+      inset -1px -1px #000,
+      inset 1px 1px #fff,
+      inset -2px -2px #808080,
+      inset 2px 2px #dfdfdf;
+    position: relative;
+  }
+  .r95-button:where(:active:not(:disabled)),
+  .r95-button[aria-pressed="true"] {
+    box-shadow:
+      inset -1px -1px #fff,
+      inset 1px 1px #000,
+      inset -2px -2px #dfdfdf,
+      inset 2px 2px #808080;
+    padding: 5px 11px 3px 13px;
+  }
+  .r95-button[aria-pressed="true"] {
+    background:
+      repeating-conic-gradient(#c0c0c0 0 25%, #dfdfdf 0 50%) 0 / 2px 2px;
+  }
+  .r95-button.r95-default {
+    outline: 1px solid #000;
+    outline-offset: 1px;
+  }
+  :where(button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 1px dotted #000;
+    outline-offset: -4px;
+  }
+  .r95-button.r95-default:focus-visible {
+    outline: 1px dotted #000;
+    outline-offset: -4px;
+  }
+  :where(button, input, textarea, select):disabled {
+    color: #666;
+    background-color: var(--r95-face);
+  }
+  .r95-button:disabled {
+    color: #666;
+    text-shadow: 1px 1px #fff;
+  }
+  :where(
+    input:not([type="checkbox"], [type="radio"], [type="range"]),
+    textarea,
+    select
+  ) {
+    border: 0;
+    background: var(--r95-document);
+    padding: 5px 6px;
+    box-shadow:
+      inset -1px -1px #fff,
+      inset 1px 1px #808080,
+      inset -2px -2px #dfdfdf,
+      inset 2px 2px #000;
+    min-height: 25px;
+  }
+  :where(
+    input:not([type="checkbox"], [type="radio"], [type="range"]),
+    textarea
+  ):focus-visible {
+    outline-offset: -3px;
+  }
+  textarea {
+    resize: vertical;
+    min-height: 52px;
+  }
+  input[readonly] {
+    background: #e8e8e8;
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    appearance: none;
+    width: 13px;
+    height: 13px;
+    min-width: 13px;
+    margin: 0;
+    background: #fff;
+    box-shadow:
+      inset -1px -1px #fff,
+      inset 1px 1px #808080,
+      inset -2px -2px #dfdfdf,
+      inset 2px 2px #000;
+    position: relative;
+  }
+  input[type="checkbox"]:checked::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 2px;
+    width: 4px;
+    height: 7px;
+    border: solid #000;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  input[type="radio"] {
+    border-radius: 50%;
+  }
+  input[type="radio"]:checked::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    background: #000;
+    border-radius: 50%;
+  }
+  input[type="checkbox"]:focus-visible,
+  input[type="radio"]:focus-visible {
+    outline-offset: 2px;
+  }
+  input[type="range"] {
+    appearance: none;
+    background: transparent;
+    width: 100%;
+    height: 24px;
+    margin: 0;
+  }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 4px;
+    background: #808080;
+    border: 1px solid;
+    border-color: #000 #fff #fff #808080;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 12px;
+    height: 21px;
+    margin-top: -9px;
+    border: 1px solid;
+    border-color: #fff #000 #000 #fff;
+    background: #c0c0c0;
+    box-shadow: inset -1px -1px #808080;
+  }
+  input[type="range"]::-moz-range-track {
+    height: 3px;
+    background: #808080;
+    border-bottom: 1px solid #fff;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 11px;
+    height: 20px;
+    border-radius: 0;
+    background: #c0c0c0;
+    border: 1px solid #000;
+  }
+  select[size] {
+    width: 100%;
+    padding: 3px;
+  }
+  select[size] option {
+    padding: 3px 4px;
+  }
+  select[size] option:checked {
+    background: #000080;
+    color: #fff;
+  }
+  fieldset {
+    border: 1px solid #fff;
+    box-shadow:
+      inset 1px 1px #808080,
+      -1px -1px #808080;
+    margin: 0;
+    padding: 13px 12px 12px;
+    min-width: 0;
+  }
+  legend {
+    padding: 0 4px;
+    background: var(--r95-face);
+  }
+  .r95-tabs [role="tablist"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 2px;
+    padding: 0 3px;
+  }
+  .r95-tabs [role="tab"] {
+    background: #c0c0c0;
+    border: 0;
+    padding: 6px 12px;
+    min-height: 27px;
+    box-shadow:
+      inset 1px 1px #fff,
+      inset -1px 0 #000,
+      inset 2px 2px #dfdfdf,
+      inset -2px 0 #808080;
+    position: relative;
+  }
+  .r95-tabs [role="tab"][aria-selected="true"] {
+    padding-top: 8px;
+    min-height: 30px;
+    margin-bottom: -2px;
+    z-index: 1;
+  }
+  .r95-tabs [role="tabpanel"] {
+    padding: 18px 16px 16px;
+    box-shadow:
+      inset 1px 1px #fff,
+      inset -1px -1px #000,
+      inset 2px 2px #dfdfdf,
+      inset -2px -2px #808080;
+    background: #c0c0c0;
+  }
+  .r95-statusbar {
+    display: flex;
+    gap: 3px;
+    padding: 3px 1px 1px;
+    font-size: 11px;
+  }
+  .r95-statusbar > span {
+    padding: 4px 6px;
+    box-shadow:
+      inset 1px 1px #808080,
+      inset -1px -1px #fff;
+    white-space: nowrap;
+  }
+  .r95-statusbar > span:first-child {
+    flex: 1;
+    white-space: normal;
+    min-width: 0;
+  }
+  .r95-hint {
+    font-size: 11px;
+    color: #444;
+    line-height: 1.45;
+  }
+  .r95-dialog {
+    border: 0;
+    width: 340px;
+    max-width: calc(100vw - 20px);
+    padding: 3px;
+    color: #000;
+    font:
+      12px Arial,
+      Helvetica,
+      sans-serif;
+    box-shadow:
+      inset -1px -1px #000,
+      inset 1px 1px #dfdfdf,
+      inset -2px -2px #808080,
+      inset 2px 2px #fff,
+      4px 4px #000;
+  }
+  .r95-dialog::backdrop {
+    background: transparent;
+  }
+  .r95-dialog h2 {
+    font-size: 12px;
+    margin: 0;
+  }
+  .r95-caption-button {
+    margin-left: auto;
+    min-width: 16px;
+    min-height: 16px;
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    line-height: 14px;
+    font-size: 16px;
+    font-weight: bold;
+  }
+  .r95-dialog-content {
+    padding: 19px 19px 8px;
+    line-height: 1.5;
+  }
+  .r95-dialog-actions {
+    display: flex;
+    justify-content: center;
+    padding: 6px 12px 18px;
+  }
+  @media (forced-colors: active) {
+    .r95-window,
+    .r95-button,
+    fieldset,
+    [role="tabpanel"] {
+      border: 1px solid CanvasText;
+    }
+    input[type="checkbox"],
+    input[type="radio"] {
+      appearance: auto;
+    }
+    .r95-titlebar {
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
+}

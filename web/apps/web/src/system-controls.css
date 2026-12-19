@@ -1,0 +1,16 @@
+.system-controls {
+  min-width: 0;
+}
+.system-controls > fieldset {
+  margin-top: 12px;
+}
+.system-controls input:not([type="file"]) {
+  width: 100%;
+  min-width: 0;
+}
+.system-controls [role="progressbar"] {
+  margin-top: 12px;
+}
+.file-read-status {
+  margin: 8px 0 0;
+}

@@ -1,0 +1,50 @@
+@layer rndm95 {
+  .r95-split-pane {
+    display: grid;
+    height: var(--r95-pane-height, 280px);
+    min-width: 0;
+    min-height: 0;
+  }
+  .r95-split-panel {
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .r95-split-panel > :where(.r95-tree, .r95-listview) {
+    height: 100%;
+  }
+  .r95-splitter {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    width: auto;
+    height: auto;
+    min-width: 5px;
+    min-height: 5px;
+    background: var(--r95-face);
+    cursor: col-resize;
+    touch-action: none;
+    user-select: none;
+    box-shadow:
+      inset 1px 0 var(--r95-highlight),
+      inset -1px 0 var(--r95-shadow);
+  }
+  .r95-split-pane:where([data-orientation="horizontal"]) > .r95-splitter {
+    cursor: row-resize;
+    box-shadow:
+      inset 0 1px var(--r95-highlight),
+      inset 0 -1px var(--r95-shadow);
+  }
+  .r95-splitter[aria-disabled="true"] {
+    cursor: default;
+  }
+  .r95-splitter:focus-visible {
+    outline: 1px dotted var(--r95-text);
+    outline-offset: -2px;
+  }
+  @media (forced-colors: active) {
+    .r95-splitter {
+      border: 1px solid CanvasText;
+    }
+  }
+}

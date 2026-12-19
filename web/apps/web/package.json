@@ -1,0 +1,14 @@
+{
+  "name": "@rndm/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@rndm/rndm95": "0.1.0",
+    "@rndm/shell": "0.1.0",
+    "@rndm/storage": "0.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zustand": "5.1.0"
+  }
+}

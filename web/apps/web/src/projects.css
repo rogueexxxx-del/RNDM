@@ -1,0 +1,52 @@
+.projects-app {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+}
+.projects-list {
+  padding: 8px;
+  display: grid;
+  gap: 6px;
+}
+.project-entry {
+  padding: 6px;
+  border: 1px solid var(--r95-shadow);
+  background: var(--r95-face);
+  min-width: 0;
+}
+.project-entry h3 {
+  margin: 0 0 4px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.project-entry p {
+  margin: 4px 0;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.project-form {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+}
+.project-form textarea {
+  height: 160px;
+  resize: none;
+}
+.project-form label {
+  padding-top: 5px;
+}
+.project-storage p {
+  margin: 6px 0;
+}
+.project-storage .r95-button {
+  margin-top: 8px;
+}

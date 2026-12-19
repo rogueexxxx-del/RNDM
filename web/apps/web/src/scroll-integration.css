@@ -1,0 +1,27 @@
+:where(.r95-split-panel) > .r95-scroll-area {
+  height: 100%;
+}
+.r95-scroll-area {
+  padding: 2px;
+  background: var(--r95-document);
+  box-shadow:
+    inset -1px -1px var(--r95-highlight),
+    inset 1px 1px var(--r95-shadow),
+    inset -2px -2px var(--r95-light),
+    inset 2px 2px var(--r95-dark);
+}
+.r95-scroll-viewport {
+  background: var(--r95-document);
+}
+.r95-scroll-content > :where(.r95-tree, .r95-listview) {
+  overflow: visible;
+  box-shadow: none;
+  border: 0;
+  min-height: 100%;
+}
+.r95-scroll-content > .r95-listview {
+  padding: 0;
+}
+.r95-scroll-content > .r95-listview table {
+  border: 0;
+}

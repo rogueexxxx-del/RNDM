@@ -1,0 +1,54 @@
+@layer rndm95 {
+  .r95-file-dialog {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+  }
+  .r95-file-dialog input[type="file"] {
+    width: 100%;
+    min-width: 0;
+    padding: 4px;
+    background: var(--r95-document);
+    border: 0;
+    box-shadow:
+      inset 1px 1px var(--r95-shadow),
+      inset -1px -1px var(--r95-highlight);
+  }
+  .r95-file-dialog input::file-selector-button {
+    font: inherit;
+    color: var(--r95-text);
+    background: var(--r95-face);
+    border: 0;
+    border-radius: 0;
+    padding: 5px 10px;
+    margin-right: 8px;
+    box-shadow:
+      inset 1px 1px var(--r95-highlight),
+      inset -1px -1px var(--r95-dark),
+      inset 2px 2px var(--r95-light),
+      inset -2px -2px var(--r95-shadow);
+  }
+  .r95-file-dialog input:focus-visible {
+    outline: 1px dotted var(--r95-text);
+    outline-offset: 2px;
+  }
+  .r95-file-metadata {
+    margin: 0;
+    padding: 6px;
+    overflow-wrap: anywhere;
+    box-shadow:
+      inset 1px 1px var(--r95-shadow),
+      inset -1px -1px var(--r95-highlight);
+  }
+  .r95-file-metadata div {
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr);
+    gap: 8px;
+  }
+  .r95-file-metadata dd {
+    margin: 0;
+  }
+  .r95-file-note {
+    margin: 0;
+  }
+}

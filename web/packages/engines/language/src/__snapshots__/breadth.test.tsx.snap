@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`retains the original v1 word stream 1`] = `
+{
+  "ok": true,
+  "words": [
+    "pocket line",
+    "signal field",
+    "pebble room",
+    "pickle craft",
+    "spark line",
+    "iron light",
+  ],
+}
+`;

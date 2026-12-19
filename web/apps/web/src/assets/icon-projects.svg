@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <title>Projects folder</title>
+  <path fill="#000" d="M2 6h9l2 2h16v20H2z"/>
+  <path fill="#c99700" d="M3 7h7l2 2h15v18H3z"/>
+  <path fill="#ffd42a" d="M4 13h24v13H4z"/>
+  <rect x="4" y="13" width="24" height="1" fill="#fff0a8"/>
+  <rect x="4" y="14" width="1" height="12" fill="#fff0a8"/>
+  <rect x="4" y="25" width="24" height="1" fill="#a06800"/>
+  <rect x="27" y="14" width="1" height="12" fill="#a06800"/>
+</svg>

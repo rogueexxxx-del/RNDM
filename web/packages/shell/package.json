@@ -1,0 +1,10 @@
+{
+  "name": "@rndm/shell",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "zustand": "5.1.0"
+  }
+}

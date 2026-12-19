@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <title>FORM editor</title>
+  <path fill="#000" d="M5 4h22v25H5z"/>
+  <path fill="#fff" d="M6 5h20v23H6z"/>
+  <rect x="6" y="5" width="20" height="4" fill="#000080"/>
+  <rect x="8" y="7" width="9" height="1" fill="#fff"/>
+  <rect x="8" y="12" width="4" height="4" fill="#000"/>
+  <rect x="9" y="13" width="2" height="2" fill="#fff"/>
+  <rect x="14" y="12" width="10" height="4" fill="#000"/>
+  <rect x="15" y="13" width="8" height="2" fill="#fff"/>
+  <rect x="8" y="17" width="4" height="4" fill="#000"/>
+  <rect x="9" y="17" width="2" height="2" fill="#008080"/>
+  <rect x="14" y="17" width="10" height="4" fill="#000"/>
+  <rect x="15" y="18" width="8" height="2" fill="#fff"/>
+  <rect x="8" y="22" width="10" height="5" fill="#000"/>
+  <rect x="9" y="23" width="8" height="3" fill="#c0c0c0"/>
+  <rect x="9" y="23" width="8" height="1" fill="#fff"/>
+  <rect x="9" y="25" width="8" height="1" fill="#808080"/>
+</svg>
